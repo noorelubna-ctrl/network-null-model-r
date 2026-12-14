@@ -3,7 +3,7 @@
 # StudentLife replication - estimators, calibration validation, and
 # published-value comparison for the Swiss StudentLife Study.
 #
-# AUTHOR'S NOTE (read before you cite this)
+# SCOPE (read before citing this)
 #   The full StudentLife dataset is NOT publicly released. The ETH Zurich
 #   Ethics Commission approved the study under number 2016-N-27 and
 #   required a privacy-protection policy, so the raw network data is
@@ -23,12 +23,12 @@
 #     (4) print the published StudentLife values with their sources, as
 #         reference targets - not as reproduced results;
 #     (5) run the same estimators on REAL roster-based network data if
-#         you have it (your own pilot data, or StudentLife once a request
+#         available (a pilot data set, or StudentLife once a data request
 #         is granted) with no code change.
 #
-#   That is the honest claim, and it is the one worth making: you have
-#   implemented and validated the Lab's estimators and their null model.
-#   You have not reproduced their data.
+#   The claim is therefore limited to this: the Lab's estimators and
+#   their null model were reimplemented and validated on synthetic data.
+#   The published data and estimates have not been reproduced.
 #
 # Run:    Rscript studentlife_replication.R
 # Writes: replication_results.md, replication_results.csv
@@ -365,7 +365,7 @@ record("Validation", "SID subnetwork: two-step same-group friendships",
        sprintf("%d", d_sid$two_step))
 
 # The published null model: alternative random assignments of students to
-# groups, holding the observed number of same-group ties fixed.
+# groups, holding group sizes fixed.
 nul <- null_regrouping(A_sid, g_sid, n_sim = 1000)
 record("Validation", "null model: observed within-SID ties",
        sprintf("%d", nul$observed))
@@ -442,7 +442,7 @@ checks <- c(
 
 # ---------------------------------------------------------------------
 # 6. REAL DATA MODE
-#    If you have a roster-based network (your own pilot data, or
+#    For a roster-based network (pilot data, or
 #    StudentLife once a request is granted), put two CSVs in this folder:
 #      edges.csv   columns: source, target, wave
 #      roster.csv  columns: id, group, gender
@@ -560,5 +560,4 @@ writeLines(md, "replication_results.md")
 write.csv(res, "replication_results.csv", row.names = FALSE)
 cat("\nWrote replication_results.md and replication_results.csv\n")
 cat(sprintf("Validation checks: %d of %d passed.\n", sum(checks), length(checks)))
-cat("\n>>> Next: paste replication_results.md into your one-page methods memo,\n")
-cat(">>> and record the date you submitted the StudentLife data request.\n\n")
+cat("\nSee validation_many_seeds.R for the repeated-simulation validation.\n\n")
